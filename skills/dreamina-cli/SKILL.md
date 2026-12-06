@@ -52,7 +52,7 @@ At a high level:
 
 - Use `user_credit` to check budget.
 - Use `session` to create, list, search, rename, or delete sessions; all generator commands accept `--session=<id>` and `0` is the default session.
-- Use `query_result` when you already have a `submit_id`; add `--download_dir` when you want the generated media saved locally.
+- Use `query_result` when you already have a `submit_id`; add `--download_dir` when you want the generated media saved locally. Always download through `--download_dir`: the `image_url` / `video_url` values in `query_result` output are preview links, not download files.
 - Use `list_task` to review recent saved tasks, especially when you want to filter by status or task type.
 - Use `text2image` for prompt-only image generation, `image2image` for image-guided editing, and `image_upscale` for upscaling.
 - Use `text2video` for prompt-only video generation.
@@ -84,8 +84,17 @@ Additional guidance:
 
 - some commands do not expose model selection at all
 - runtime availability and queue capacity can change
-- if the user does not specify a model, preserve the subcommand's current default instead of overriding it
+- if the user does not specify a model, preserve the subcommand's current default; a concurrency rejection can justify the compatible alternative described below
 - if the user expresses a speed or quality preference, inspect the current help and select a model only when that preference requires an explicit choice
+
+### Concurrency limits and model alternatives
+
+`ExceedConcurrencyLimit` (ret `1310`) means the generation submission was rejected by a concurrency limit. It is different from an accepted task whose `gen_status` is `querying` and whose queue is long.
+
+- Stop submitting more jobs into the same constrained route. Check outstanding tasks with `list_task` and `query_result`; do not repeatedly resubmit in a tight loop.
+- For a rejected non-VIP Seedance task, check the matching VIP variant in the command's current help: `seedance2.0fast` → `seedance2.0fast_vip`, or `seedance2.0` → `seedance2.0_vip`. Check `user_credit` for account membership and available credit. Backend concurrency checks depend on the resolved model and account tier; a VIP variant is a candidate alternative, not a guarantee of immediate acceptance or completion.
+- Within the user's existing authorization and budget, try a compatible VIP variant once for the rejected task when the user has not fixed the model. Preserve the required reference inputs, duration, resolution, performance and audio capabilities; changing model names must not silently lower the output requirements. If the alternative is also limited or unavailable, report the blocker instead of cycling through models or generating lower-quality substitutes.
+- Do not submit a replacement for a task already accepted and queued merely to try another model. Keep its `submit_id` and query that task later. For generic HTTP rate limits or query errors, a model switch is not a general remedy.
 
 ## How to judge submit acceptance and terminal success
 
@@ -95,18 +104,31 @@ For async generation commands, `submit_id` plus `gen_status=querying` means only
 
 Treat the task as terminally successful only when `gen_status=success`. If `gen_status=fail`, inspect `fail_reason` and reply proactively with the concrete reason.
 
+A query or polling error does not undo an accepted submission. Preserve its `submit_id` and last known state, report the query error separately, and continue by querying the same task. If command output is missing, inspect `list_task` before assuming the submission failed and creating another paid task.
+
+Generation and query results may include `estimated_remaining_seconds`. This is the backend's current estimate, not a completion deadline:
+
+- While the estimate is still positive, do not repeatedly call `query_result` in a tight loop. Normally wait until near the estimated time before checking again.
+- If the user is waiting urgently or the result blocks the current task, query occasionally at a low frequency instead of every second.
+- The estimate can move up or down, and the task may finish earlier or later. Only a terminal `gen_status` establishes the result; do not report the estimate as guaranteed.
+- If the field is absent, the remaining time is unknown. Do not treat a missing value as zero.
+
 Use `--poll=N` on a generation command to wait for up to N seconds for a terminal result. If the command still returns `querying` after that bounded wait:
 
 - save the `submit_id`
-- continue with `query_result --submit_id=<id>` until the task reaches `success` or `fail`
+- use `query_result --submit_id=<id>` for later follow-up; follow the long-wait rule below instead of keeping the conversation open indefinitely
+
+If the estimated wait or the elapsed time since submission exceeds one hour, finish useful work that does not depend on that result, then end the current turn with a progress report. Do not wait an hour first when the backend already estimates several hours. Preserve the original generation requirements; unavailable tools or long queues do not justify replacing requested video performance with still images, narration or filler. Report the task ID, model, last known status, estimate when present, completed files, missing work, and the command needed to resume querying. Ending the turn leaves the accepted task pending; do not claim the requested deliverable is complete or promise automatic follow-up unless it has actually been arranged.
 
 ## Follow-up pattern for async tasks
 
 After a submit returns `querying` without reaching a terminal result during `--poll=N`:
 
 1. Save the `submit_id`.
-2. Use `query_result --submit_id=<id>` for follow-up.
-3. Use `list_task` when you want to review saved tasks in bulk.
+2. If `estimated_remaining_seconds` is present, use it to avoid frequent follow-up queries; query at a low frequency only when an earlier result matters.
+3. Use `query_result --submit_id=<id>` for follow-up. For a long wait, report pending work as described above; when work resumes, query the saved task before submitting anything new.
+4. Add `--download_dir=<path>` when the completed media should be downloaded. The CLI resolves each file's download URL through Dreamina's download flow (the same as Dreamina Web) and prints it to stderr before downloading. If the built-in download fails, reuse that printed download URL with another downloader instead of resubmitting the generation task. If resolving the download URL fails, report the error and retry `query_result --download_dir` later; do not download the preview `image_url` / `video_url` instead.
+5. Use `list_task` when you want to review saved tasks in bulk.
 
 If you are running a test sweep, keep results in a machine-readable format so you can query the returned `submit_id` values later.
 
