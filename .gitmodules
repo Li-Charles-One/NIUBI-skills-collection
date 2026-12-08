@@ -25,3 +25,9 @@
 [submodule "skills/mole"]
 	path = skills/mole
 	url = https://github.com/tw93/Mole.git
+[submodule "skills/gflow-cli"]
+	path = skills/gflow-cli
+	url = https://github.com/ffroliva/gflow-cli.git
+[submodule "skills/lieflat-less-ai-tone"]
+	path = skills/lieflat-less-ai-tone
+	url = https://github.com/larashero3-dotcom/lieflat-less-ai-tone.git

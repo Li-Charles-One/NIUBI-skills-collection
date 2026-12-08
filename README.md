@@ -130,6 +130,22 @@ Mole 官方 CLI+skill（tw93 出品）：Mac/PC 磁盘占用分析、缓存清�
 - 官方 CLI（`mo`）：`brew install mole`
 - 官方安装方式：`npx skills add tw93/Mole`
 
+### `skills/gflow-cli/`
+
+Google Flow 开源 CLI + MCP Server + Agent Skill（`ffroliva/gflow-cli`）：在终端或 Agent 中驱动 Google Flow 生成 Veo 3.1 / Omni 视频与 Nano Banana / Imagen 4 图片，支持角色一致性、场景拼接与首尾帧串联。
+
+- 收录：submodule → [ffroliva/gflow-cli](https://github.com/ffroliva/gflow-cli)
+- Agent 用：`skills/gflow-cli/`（仓内 `skills/gflow-cli/SKILL.md`；另附 `skills/video-production/` 等工作流 skill）
+- CLI 安装：`uv tool install gflow-cli` + Playwright Chromium（macOS 需安装系统 Google Chrome 并运行 `gflow auth login --browser chrome`）
+
+### `skills/lieflat-less-ai-tone/`
+
+去 AI 味 v2（`larashero3-dotcom/lieflat-less-ai-tone`）：基于 629 篇对照 + 270 对同题复测的三层中文去 AI 味 skill（脚本层正则/指纹检测 + 语义层判读 + 人审边界），先出可追溯的改前报告，确认后再最小改动改写并复测对比。
+
+- 收录：submodule → [larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)
+- Agent 用：本目录根 `SKILL.md`（纯离线 Python 3 脚本，零外部依赖）
+- 授权说明：个人使用免费；商业写作、客户交付或产品集成见官网 [lieflat.work](https://lieflat.work/skills/less-ai-tone/#pricing)
+
 ## 目录一览
 
 ```
@@ -145,7 +161,9 @@ NIUBI-skills-collection/
     ├── sureforge/            submodule  Da7-Tech/SureForge
     ├── remotion-skills/      submodule  remotion-dev/skills
     ├── video-shotcraft/      submodule  Vincentwei1021/video-shotcraft
-    └── mole/                 submodule  tw93/Mole
+    ├── mole/                 submodule  tw93/Mole
+    ├── gflow-cli/            submodule  ffroliva/gflow-cli
+    └── lieflat-less-ai-tone/ submodule  larashero3-dotcom/lieflat-less-ai-tone
 ```
 
 ## 贡献
