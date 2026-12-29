@@ -65,14 +65,6 @@ OfficeCLI 官方 CLI+skill：读写编辑 Word / Excel / PowerPoint，无需安�
 - Agent 用：本目录根 `SKILL.md`（另有仓内 `skills/` 下 11 个细分 skill：docx / xlsx / pptx 等）
 - 官方 CLI：`curl -fsSL https://d.officecli.ai/install.sh | bash`（Windows：`irm https://d.officecli.ai/install.ps1 | iex`）
 
-### `skills/quarkclouddrive/`
-
-夸克网盘官方 skill：上传下载、分享转存、搜索、相册、AI 助手。
-
-- 收录：submodule → [quark-clouddrive/quarkclouddrive_offical](https://github.com/quark-clouddrive/quarkclouddrive_offical)
-- Agent 用：`skills/quarkclouddrive/`（仓内 `skills/quarkclouddrive`）
-- 官方 CLI：首次在 skill 目录执行 `bash scripts/install.sh`（随官方包提供，不要用 `quark-drive.cjs update` 升级文档）
-
 ### `skills/aihot/`
 
 AIHOT 中文 AI 资讯查询 skill（日报 / 精选 / 热点）。零配置，匿名 HTTP API。
@@ -155,7 +147,6 @@ NIUBI-skills-collection/
     ├── firecrawl-cli/        submodule  firecrawl/cli
     ├── context7/             submodule  upstash/context7
     ├── officecli/            submodule  iOfficeAI/OfficeCLI
-    ├── quarkclouddrive/      submodule  quark-clouddrive/quarkclouddrive_offical
     ├── aihot/                vendor     AIHOT 官方 skill 包
     ├── dreamina-cli/         vendor     即梦官方 CLI skill
     ├── sureforge/            submodule  Da7-Tech/SureForge
