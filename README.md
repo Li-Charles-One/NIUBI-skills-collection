@@ -27,18 +27,9 @@ git submodule update --init --recursive
 git submodule update --remote --merge
 ```
 
-vendor 包（`aihot` / `dreamina-cli`）需对照各节里的官方地址手动更新。
+vendor 包（`aihot`）需对照各节里的官方地址手动更新。
 
 ## `skills/` 每个文件夹
-
-### `skills/tavily-skills/`
-
-Tavily 官方 Agent Skills：网页搜索、抽取、爬取、站点地图、深度研究。
-
-- 收录：submodule → [tavily-ai/skills](https://github.com/tavily-ai/skills)
-- Agent 用：`skills/tavily-cli` 等子目录（仓内 `skills/`）
-- 官方 CLI（`tvly`）：`curl -fsSL https://cli.tavily.com/install.sh | bash`  
-  或 `uv tool install tavily-cli`；CLI 仓：[tavily-ai/tavily-cli](https://github.com/tavily-ai/tavily-cli)
 
 ### `skills/firecrawl-cli/`
 
@@ -75,20 +66,6 @@ AIHOT 中文 AI 资讯查询 skill（日报 / 精选 / 热点）。零配置，�
 - Agent 用：本目录根 `SKILL.md`
 - 无 CLI
 
-### `skills/dreamina-cli/`
-
-即梦（Dreamina）官方 CLI skill：登录、会话、积分、文生图/视频、任务查询与下载。
-
-- 收录：vendor（官方只随 CLI 发 `SKILL.md`，无 GitHub 仓）
-- Agent 用：本目录根 `SKILL.md`（来自官方安装器写入的副本）
-- 官方 CLI 安装：
-
-```bash
-curl -fsSL https://jimeng.jianying.com/cli | bash
-```
-
-安装后二进制一般在 `~/.local/bin/dreamina`（Windows 常见 `~/bin/dreamina.exe`），官方 skill 落到 `~/.dreamina_cli/dreamina/SKILL.md`。
-
 ### `skills/sureforge/`
 
 SureForge 复杂任务质量管控 Skill（Da7-Tech 出品）：先调研再问、问完再规划、冻结版本全量验、独立 reviewer 审过才交付，防返工。
@@ -104,14 +81,6 @@ Remotion 官方 Agent Skills：React 视频编程最佳实践、组件与动画�
 - 收录：submodule → [remotion-dev/skills](https://github.com/remotion-dev/skills)
 - Agent 用：`skills/remotion-best-practices/` 主入口（仓内 `skills/remotion-best-practices`，已内嵌全部子模块引用；另有 11 个独立细分 skill：`remotion-create` / `remotion-markup` / `remotion-studio` / `remotion-render` / `remotion-maps` / `remotion-captions` / `remotion-saas` / `remotion-interactivity` / `remotion-docs` / `remotion-upgrade` / `remotion-multimedia`）
 - 官方安装方式：`npx skills add remotion-dev/skills` 或 `gh skill install remotion-dev/skills`
-
-### `skills/video-shotcraft/`
-
-video-shotcraft 电影感产品宣传片 Skill（Vincentwei1021 出品）：基于 Remotion、真实页面抓取、124 张镜头配方卡（150 个镜头）、Ink Press 模板、音乐卡点与音效设计制作产品视频，支持导出剪映专业版草稿。
-
-- 收录：submodule → [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)
-- Agent 用：本目录根 `SKILL.md`（内含 `references/`、`demos/`、`template/`、`jianying-export/` 等）
-- 官方安装方式：`npx skills add Vincentwei1021/video-shotcraft`
 
 ### `skills/mole/`
 
@@ -143,15 +112,12 @@ Google Flow 开源 CLI + MCP Server + Agent Skill（`ffroliva/gflow-cli`）：�
 ```
 NIUBI-skills-collection/
 └── skills/
-    ├── tavily-skills/        submodule  tavily-ai/skills
     ├── firecrawl-cli/        submodule  firecrawl/cli
     ├── context7/             submodule  upstash/context7
     ├── officecli/            submodule  iOfficeAI/OfficeCLI
     ├── aihot/                vendor     AIHOT 官方 skill 包
-    ├── dreamina-cli/         vendor     即梦官方 CLI skill
     ├── sureforge/            submodule  Da7-Tech/SureForge
     ├── remotion-skills/      submodule  remotion-dev/skills
-    ├── video-shotcraft/      submodule  Vincentwei1021/video-shotcraft
     ├── mole/                 submodule  tw93/Mole
     ├── gflow-cli/            submodule  ffroliva/gflow-cli
     └── lieflat-less-ai-tone/ submodule  larashero3-dotcom/lieflat-less-ai-tone
